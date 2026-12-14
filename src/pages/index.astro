@@ -141,31 +141,7 @@ const plans=[
     window.addEventListener('pagehide', () => observer.disconnect(), {once:true})
   }
 
-  if (!reducedMotion.matches && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const image = document.querySelector<HTMLElement>('.oc-hero-photo')
-    if (image) {
-      let raf = 0
-      let targetX = 0
-      let targetY = 0
-      const update = () => {
-        image.style.setProperty('--oc-photo-x', targetX.toFixed(1) + 'px')
-        image.style.setProperty('--oc-photo-y', targetY.toFixed(1) + 'px')
-        raf = 0
-      }
-      image.addEventListener('pointermove', event => {
-        const rect = image.getBoundingClientRect()
-        targetX = ((event.clientX - rect.left) / rect.width - .5) * 9
-        targetY = ((event.clientY - rect.top) / rect.height - .5) * 7
-        if (!raf) raf = requestAnimationFrame(update)
-      }, {passive:true})
-      image.addEventListener('pointerleave', () => {
-        if (raf) cancelAnimationFrame(raf)
-        raf = 0
-        image.style.removeProperty('--oc-photo-x')
-        image.style.removeProperty('--oc-photo-y')
-      }, {passive:true})
-    }
-  }
+
 </script>
 </Base>
 <style>
