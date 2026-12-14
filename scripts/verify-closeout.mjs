@@ -141,3 +141,8 @@ check(home.includes('href="/demo/" class="oc-hero2-primary"')&&
   home.includes('href="/pricing/" class="oc-hero2-secondary"')&&
   home.includes("Oculivo eye care software for appointments, patient records"),
   'Demo, pricing and SEO metadata preserved')
+
+check(home.indexOf('<PracticeFlowStage/>') < home.indexOf('class="oc-hero2-copy oc-hero-enter-copy"')&&
+  home.includes('grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)')&&
+  home.includes('@media(max-width:850px)'),
+  'Animated eye-care workflow occupies the left of desktop hero, copy and CTAs the right, with mobile stacking')
