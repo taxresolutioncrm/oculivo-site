@@ -6,7 +6,7 @@ const active=variant==='schedule'?'Schedule':variant==='patients'?'Patients':var
 const sampleNames=['Sample Patient A','Sample Patient B','Sample Patient C']
 ---
 <div class="oc-preview" role="img" aria-label={variant==='dashboard'?'Oculivo CRM dashboard interface illustration':variant==='schedule'?'Oculivo appointment scheduling interface illustration':variant==='patients'?'Oculivo patient profile interface illustration':'Oculivo reporting interface illustration'}>
-  <div class="oc-preview-browser"><div class="oc-preview-dots"><i></i><i></i><i></i></div><span>OCULIVO / PRACTICE WORKSPACE</span><span class="oc-preview-demo">SAMPLE INTERFACE</span></div>
+  <div class="oc-preview-browser"><div class="oc-preview-dots"><i></i><i></i><i></i></div><span>OCULIVO / PRACTICE WORKSPACE</span></div>
   <div class="oc-preview-app">
     <aside class="oc-preview-sidebar"><div class="oc-preview-logo"><span>◉</span> OCULIVO</div><div class="oc-preview-practice">Eye-care practice</div><div class="oc-preview-nav">{nav.map(([icon,name])=><div class:list={['oc-preview-navitem',{'selected':active===name}]}><span>{icon}</span><span>{name}</span></div>)}</div></aside>
     <div class="oc-preview-content">
