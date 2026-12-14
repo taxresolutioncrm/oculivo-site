@@ -1,0 +1,166 @@
+---
+const scenes=[
+  {id:'schedule',label:'Scheduling',eyebrow:'01 / PATIENT ARRIVAL',headline:'A clearer start to every visit.',detail:'The schedule, provider and visit details stay together.',color:'violet'},
+  {id:'clinical',label:'Clinical care',eyebrow:'02 / EXAM ROOM',headline:'Clinical context without the hunt.',detail:'Care teams keep patient context and follow-ups connected.',color:'aqua'},
+  {id:'optical',label:'Optical orders',eyebrow:'03 / OPTICAL',headline:'From prescription to dispensing.',detail:'Frames, lenses and orders move through one workflow.',color:'violet'},
+  {id:'billing',label:'Billing',eyebrow:'04 / PRACTICE OPERATIONS',headline:'Know what needs attention.',detail:'Billing and reporting follow the activity of the practice.',color:'aqua'}
+]
+---
+<div class="oc-stage" data-oc-stage aria-label="Interactive Oculivo eye-care workflow showcase">
+  <div class="oc-stage-top"><span class="oc-stage-live"><i aria-hidden="true"></i> PRACTICE WORKFLOW</span><span class="oc-stage-top-right">OCULIVO <span aria-hidden="true">/</span> CONNECTED CARE</span></div>
+  <div class="oc-stage-window">
+    <div class="oc-stage-toolbar"><span class="oc-stage-logo"><span class="oc-stage-logo-eye" aria-hidden="true">◉</span> OCULIVO</span><span class="oc-stage-app-label">Practice workspace</span><span class="oc-stage-avatars" aria-hidden="true"><i>O</i><i>C</i></span></div>
+    <div class="oc-stage-screen">
+      <div class="oc-stage-rail" aria-hidden="true"><span class="oc-stage-rail-active">▦</span><span>◷</span><span>◎</span><span>▤</span></div>
+      <div class="oc-stage-canvas">
+        <div class="oc-stage-header"><span class="oc-stage-section-name">CONNECTED WORKFLOWS</span><span class="oc-stage-ui-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="oc-stage-scenes" aria-live="off">
+          <section class="oc-stage-scene is-active" data-oc-scene="schedule" aria-hidden="false">
+            <div class="oc-stage-heading"><small>APPOINTMENTS</small><strong>Your day at a glance</strong><span>Provider schedule</span></div>
+            <div class="oc-stage-day-grid"><div class="oc-stage-hours"><span>9:00</span><span>10:00</span><span>11:00</span><span>12:00</span></div><div class="oc-stage-calendar"><div class="oc-stage-calendar-lines" aria-hidden="true"></div><div class="oc-stage-appointment a"><b>Morning examination</b><span>Patient visit · Scheduled</span></div><div class="oc-stage-appointment b"><b>Follow-up visit</b><span>Provider schedule</span></div><div class="oc-stage-appointment c"><b>Optical consultation</b><span>Next step: Optical</span></div></div></div>
+          </section>
+          <section class="oc-stage-scene" data-oc-scene="clinical" aria-hidden="true">
+            <div class="oc-stage-heading"><small>CLINICAL</small><strong>Care in context</strong><span>Visit workspace</span></div>
+            <div class="oc-stage-clinical"><div class="oc-stage-chart-symbol" aria-hidden="true"><svg viewBox="0 0 130 130"><circle cx="65" cy="65" r="47" stroke="#83d9cb" stroke-width="1.8" fill="none"/><circle cx="65" cy="65" r="33" stroke="#b0a1ed" stroke-width="1.4" fill="none"/><path d="M18 65h94M65 18v94" stroke="#a0dacf" opacity=".45" stroke-dasharray="4 5"/><circle cx="65" cy="65" r="15" stroke="#6b4fd4" stroke-width="4" fill="#d9f9f0"/></svg></div><div class="oc-stage-clinical-notes"><div class="oc-stage-note"><span class="oc-stage-note-check">✓</span><span><b>Visit information</b><small>Connected patient record</small></span></div><div class="oc-stage-note"><span class="oc-stage-note-check">✓</span><span><b>Exam documentation</b><small>Clinical workflow</small></span></div><div class="oc-stage-note"><span class="oc-stage-note-check">↗</span><span><b>Next-step follow-up</b><small>Care coordination</small></span></div></div></div>
+          </section>
+          <section class="oc-stage-scene" data-oc-scene="optical" aria-hidden="true">
+            <div class="oc-stage-heading"><small>OPTICAL</small><strong>Orders moving forward</strong><span>Dispensing workflow</span></div>
+            <div class="oc-stage-optical"><div class="oc-stage-glasses"><svg viewBox="0 0 220 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 33L2 15M209 33l9-18M10 40q0-10 12-10h54q13 0 13 14v16q0 30-31 30H42q-29 0-32-28zM131 44q0-14 14-14h54q12 0 12 10v22q-3 28-32 28h-16q-32 0-32-30zM89 47q21-18 42 0"/></svg></div><div class="oc-stage-order-flow"><span class="done">Order placed</span><i></i><span class="active">In progress</span><i></i><span>Ready for pickup</span></div><p>Keep frames, lens selections and fulfillment together.</p></div>
+          </section>
+          <section class="oc-stage-scene" data-oc-scene="billing" aria-hidden="true">
+            <div class="oc-stage-heading"><small>BILLING & REPORTS</small><strong>Practice performance, connected</strong><span>Operational overview</span></div>
+            <div class="oc-stage-billing"><div class="oc-stage-mini-card"><b>Billing workflow</b><span>Claims · Payments · Follow-up</span><div class="oc-stage-chart"><i style="height:35%"></i><i style="height:51%"></i><i style="height:44%"></i><i style="height:71%"></i><i style="height:61%"></i><i style="height:86%"></i><i style="height:76%"></i></div></div><div class="oc-stage-billing-steps"><div><span>✓</span> Payment tracking</div><div><span>✓</span> Claim organization</div><div><span>✓</span> Actionable reporting</div></div></div>
+          </section>
+        </div>
+        <div class="oc-stage-handoff"><span class="oc-stage-handoff-label">WORKFLOW IN MOTION</span><div class="oc-stage-handoff-track"><i></i></div><span class="oc-stage-handoff-status">Connected across the practice</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="oc-stage-controls">
+    <div class="oc-stage-steps" aria-label="Choose a workflow">{scenes.map((scene,index)=><button class:list={['oc-stage-step',{'is-active':index===0}]} type="button" data-oc-step={scene.id} data-title={scene.headline} data-detail={scene.detail} data-eyebrow={scene.eyebrow} aria-pressed={index===0?'true':'false'}><span class="oc-stage-step-index">0{index+1}</span><span>{scene.label}</span></button>)}</div>
+    <button type="button" class="oc-stage-toggle" data-oc-toggle aria-pressed="false"><span data-oc-toggle-text>Pause motion</span><span aria-hidden="true">Ⅱ</span></button>
+  </div>
+  <div class="oc-stage-description" aria-live="polite" aria-atomic="true"><span data-oc-eyebrow>01 / PATIENT ARRIVAL</span><strong data-oc-headline>A clearer start to every visit.</strong><p data-oc-description>The schedule, provider and visit details stay together.</p></div>
+</div>
+<script>
+  const stages=document.querySelectorAll<HTMLElement>('[data-oc-stage]')
+  stages.forEach(stage=>{
+    if(stage.dataset.ocInit==='true')return
+    stage.dataset.ocInit='true'
+    const steps=[...stage.querySelectorAll<HTMLButtonElement>('[data-oc-step]')]
+    const panels=[...stage.querySelectorAll<HTMLElement>('[data-oc-scene]')]
+    const toggle=stage.querySelector<HTMLButtonElement>('[data-oc-toggle]')
+    const toggleText=stage.querySelector<HTMLElement>('[data-oc-toggle-text]')
+    const title=stage.querySelector<HTMLElement>('[data-oc-headline]')
+    const eyebrow=stage.querySelector<HTMLElement>('[data-oc-eyebrow]')
+    const description=stage.querySelector<HTMLElement>('[data-oc-description]')
+    const motion=window.matchMedia('(prefers-reduced-motion: reduce)')
+    let index=0
+    let paused=motion.matches
+    let interval:number|undefined
+    const select=(next:number)=>{
+      index=next
+      steps.forEach((step,i)=>{const chosen=i===index;step.classList.toggle('is-active',chosen);step.setAttribute('aria-pressed',String(chosen))})
+      panels.forEach((panel,i)=>{const chosen=i===index;panel.classList.toggle('is-active',chosen);panel.setAttribute('aria-hidden',String(!chosen))})
+      stage.dataset.activeStep=steps[index].dataset.ocStep
+      if(title)title.textContent=steps[index].dataset.title||''
+      if(eyebrow)eyebrow.textContent=steps[index].dataset.eyebrow||''
+      if(description)description.textContent=steps[index].dataset.detail||''
+    }
+    const sync=()=>{
+      if(interval!==undefined)window.clearInterval(interval)
+      interval=undefined
+      stage.classList.toggle('is-paused',paused)
+      toggle?.setAttribute('aria-pressed',String(paused))
+      if(toggleText)toggleText.textContent=paused?'Resume motion':'Pause motion'
+      if(!paused)interval=window.setInterval(()=>{if(!document.hidden)select((index+1)%steps.length)},4200)
+    }
+    steps.forEach((step,i)=>step.addEventListener('click',()=>{select(i);paused=true;sync()}))
+    toggle?.addEventListener('click',()=>{paused=!paused;sync()})
+    motion.addEventListener('change',event=>{paused=event.matches;sync()})
+    select(0);sync()
+    window.addEventListener('pagehide',()=>{if(interval!==undefined)window.clearInterval(interval)},{once:true})
+  })
+</script>
+<style>
+.oc-stage{position:relative;width:100%;min-width:0;font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#eafaf7}
+.oc-stage-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:0 0 13px;font-size:10px;font-weight:850;letter-spacing:.13em;color:#9cded9}
+.oc-stage-live{display:inline-flex;align-items:center;gap:9px}
+.oc-stage-live i{width:7px;height:7px;background:#83efd2;border-radius:50%;box-shadow:0 0 14px #83efd2}
+.oc-stage-top-right{color:#93a6bc;font-size:9px}
+.oc-stage-top-right span{color:#4b8c96}
+.oc-stage-window{position:relative;min-width:0;border:1px solid rgba(158,237,220,.28);border-radius:19px;padding:8px;background:linear-gradient(140deg,rgba(156,231,216,.11),rgba(105,85,193,.12));box-shadow:0 24px 65px rgba(0,4,18,.34),0 0 44px rgba(27,177,165,.11);overflow:hidden}
+.oc-stage-window:before{content:'';position:absolute;top:-120px;left:-30%;width:40%;height:700px;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(165,255,235,.08),transparent);animation:oc-stage-light 8s ease-in-out infinite;pointer-events:none}
+.oc-stage-toolbar{height:44px;display:flex;align-items:center;gap:17px;border-radius:11px 11px 0 0;background:#111630;padding:0 13px;color:#aab3d1;font-size:10px;font-weight:700}
+.oc-stage-logo{color:#c9a4ff;font-size:13px;letter-spacing:.07em;font-weight:900}
+.oc-stage-logo-eye{color:#8e6af6;font-size:19px;vertical-align:-1px}
+.oc-stage-app-label{border-left:1px solid #3e3b5c;padding-left:15px}
+.oc-stage-avatars{margin-left:auto;display:flex}
+.oc-stage-avatars i{width:23px;height:23px;display:grid;place-items:center;background:#443f86;border:2px solid #111630;border-radius:50%;font-size:9px;font-style:normal}
+.oc-stage-avatars i+i{background:#116b72;margin-left:-7px}
+.oc-stage-screen{height:340px;display:flex;background:#f8f9ff;color:#1b2440;border-radius:0 0 11px 11px;overflow:hidden}
+.oc-stage-rail{width:40px;flex:0 0 40px;background:#181a3a;display:flex;flex-direction:column;align-items:center;gap:21px;padding:18px 0;color:#9c93bc;font-size:17px}
+.oc-stage-rail-active{color:#a6ffdd}
+.oc-stage-canvas{flex:1;min-width:0;position:relative;padding:15px 18px 11px;display:flex;flex-direction:column}
+.oc-stage-header{display:flex;justify-content:space-between;align-items:center;font-size:8px;letter-spacing:.13em;color:#73788f;font-weight:800}
+.oc-stage-ui-dots{display:flex;gap:4px}.oc-stage-ui-dots i{background:#e4e3f2;width:8px;height:8px;border-radius:50%}
+.oc-stage-scenes{position:relative;flex:1;min-height:0;overflow:hidden}
+.oc-stage-scene{position:absolute;inset:0;opacity:0;transform:translate3d(44px,0,0) scale(.97);transition:opacity .55s ease,transform .65s cubic-bezier(.22,1,.36,1);pointer-events:none;visibility:hidden}
+.oc-stage-scene.is-active{opacity:1;transform:translate3d(0,0,0) scale(1);visibility:visible}
+.oc-stage-heading{display:flex;flex-wrap:wrap;gap:5px;align-items:baseline;margin:17px 0 15px}
+.oc-stage-heading small{width:100%;font-size:9px;letter-spacing:.12em;font-weight:850;color:#6b43cf}
+.oc-stage-heading strong{font-size:21px;letter-spacing:-.05em;color:#252044}
+.oc-stage-heading>span{font-size:10px;color:#8e8aa1;margin-left:auto}
+.oc-stage-day-grid{display:grid;grid-template-columns:37px 1fr;gap:9px;height:174px}
+.oc-stage-hours{display:flex;flex-direction:column;justify-content:space-around;font-size:9px;color:#9998a9}
+.oc-stage-calendar{position:relative;border-radius:9px;border:1px solid #e6e5f3;background:#fff;overflow:hidden}
+.oc-stage-calendar-lines{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,#efecf6 40px)}
+.oc-stage-appointment{position:absolute;left:8%;border-radius:7px;padding:7px 9px;display:grid;gap:2px;font-size:9px;border-left:3px solid #7b52e9;background:#efe9ff;color:#45307c;box-shadow:0 4px 12px rgba(59,37,124,.08)}
+.oc-stage-appointment b{font-size:10px}.oc-stage-appointment span{opacity:.76}
+.oc-stage-appointment.a{top:9%;width:53%}.oc-stage-appointment.b{top:47%;left:35%;width:58%;border-color:#1ca993;background:#e3faf4;color:#126f67}.oc-stage-appointment.c{top:75%;left:11%;width:60%;border-color:#9271eb}
+.oc-stage-clinical{display:grid;grid-template-columns:38% 1fr;align-items:center;gap:10px;margin-top:3px}
+.oc-stage-chart-symbol{display:grid;place-items:center;background:#edf9f6;border-radius:17px;min-height:175px}.oc-stage-chart-symbol svg{max-width:125px;width:84%}
+.oc-stage-clinical-notes{display:grid;gap:9px}
+.oc-stage-note{display:flex;align-items:center;gap:10px;border:1px solid #e9e7f3;border-radius:9px;padding:10px 8px;background:#fff}
+.oc-stage-note-check{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;color:#0d917f;background:#e2f8f2;font-weight:800;flex-shrink:0}
+.oc-stage-note b{display:block;font-size:10px;color:#323047}.oc-stage-note small{display:block;font-size:9px;color:#8a8ca5;margin-top:3px}
+.oc-stage-optical{margin-top:0;display:flex;flex-direction:column;align-items:center}
+.oc-stage-glasses{width:170px;height:90px;display:grid;place-items:center;color:#6c4ed0;filter:drop-shadow(0 13px 10px rgba(93,66,176,.18))}
+.oc-stage-glasses svg{width:100%;height:100%}
+.oc-stage-order-flow{width:100%;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px}
+.oc-stage-order-flow span{border-radius:6px;padding:8px 6px;background:#f1f1f7;color:#8f91a1;font-size:9px;white-space:nowrap}
+.oc-stage-order-flow .done{background:#e4faf0;color:#137d69}.oc-stage-order-flow .active{background:#ede8ff;color:#6143bd;font-weight:800}
+.oc-stage-order-flow i{height:1px;min-width:10px;flex:1;background:#c7c1e8}
+.oc-stage-optical p{font-size:10px;color:#8d8fa4;margin:13px 0 0}
+.oc-stage-billing{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.oc-stage-mini-card{background:#fff;border:1px solid #eceaf4;border-radius:11px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.oc-stage-mini-card b{font-size:11px}.oc-stage-mini-card>span{font-size:9px;color:#8d8da4}
+.oc-stage-chart{margin-top:auto;height:115px;display:flex;align-items:end;justify-content:space-around;gap:8px}
+.oc-stage-chart i{flex:1;background:linear-gradient(180deg,#805af4,#bcb0f9);border-radius:5px 5px 0 0;transform-origin:bottom;animation:oc-stage-bar .8s ease both}
+.oc-stage-chart i:nth-child(2n){background:linear-gradient(180deg,#1fae9d,#a4e8d8)}
+.oc-stage-billing-steps{display:grid;align-content:center;gap:12px}
+.oc-stage-billing-steps>div{background:#fff;border:1px solid #eceaf4;padding:11px;border-radius:8px;font-size:10px;color:#5c5c75}
+.oc-stage-billing-steps span{color:#16a98e;margin-right:5px;font-weight:900}
+.oc-stage-handoff{display:flex;align-items:center;gap:9px;padding-top:10px;border-top:1px solid #e8e8f1;min-height:29px}
+.oc-stage-handoff-label{font-size:8px;letter-spacing:.11em;font-weight:900;color:#716c91;white-space:nowrap}
+.oc-stage-handoff-track{height:4px;border-radius:8px;background:#e5e0f6;flex:1;position:relative;overflow:hidden}
+.oc-stage-handoff-track i{position:absolute;inset:0;width:34%;border-radius:8px;background:linear-gradient(90deg,#6447dc,#46d0b0);animation:oc-stage-flow 3.5s linear infinite}
+.oc-stage-handoff-status{font-size:8px;color:#85839c;white-space:nowrap}
+.oc-stage-controls{display:flex;align-items:stretch;gap:9px;margin-top:14px}
+.oc-stage-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1;gap:6px}
+.oc-stage-step{border:1px solid rgba(150,230,217,.23);border-radius:10px;background:rgba(6,41,54,.56);color:#b4dcd5;text-align:left;font:inherit;font-size:10px;font-weight:700;min-width:0;min-height:53px;padding:8px 9px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.oc-stage-step-index{display:block;color:#7eb6b2;font-size:9px;margin-bottom:4px}
+.oc-stage-step.is-active,.oc-stage-step:hover{background:rgba(33,110,110,.64);border-color:#a3efdc;color:#fff;transform:translateY(-2px)}
+.oc-stage-step:focus-visible,.oc-stage-toggle:focus-visible{outline:2px solid #b9ffdf;outline-offset:3px}
+.oc-stage-toggle{min-width:96px;border:1px solid rgba(150,230,217,.23);border-radius:10px;background:rgba(6,41,54,.56);color:#ceeee7;font:inherit;font-size:10px;cursor:pointer;padding:8px;display:flex;align-items:center;justify-content:center;gap:5px}
+.oc-stage-description{margin:13px 1px 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline}
+.oc-stage-description>span{grid-column:1/-1;color:#86d5c6;font-size:9px;letter-spacing:.12em;font-weight:900}
+.oc-stage-description strong{font-size:14px;color:#e9f8f6}.oc-stage-description p{font-size:11px;color:#b7d3d1;margin:0}
+.is-paused .oc-stage-handoff-track i,.is-paused .oc-stage-window:before{animation-play-state:paused}
+@keyframes oc-stage-light{0%,100%{transform:translateX(-80%) rotate(25deg)}50%{transform:translateX(440%) rotate(25deg)}}
+@keyframes oc-stage-flow{0%{transform:translateX(-120%)}100%{transform:translateX(300%)}}
+@keyframes oc-stage-bar{from{transform:scaleY(.1)}to{transform:scaleY(1)}}
+@media(max-width:1050px){.oc-stage-screen{height:315px}.oc-stage-heading strong{font-size:18px}.oc-stage-rail{width:32px;flex-basis:32px}.oc-stage-canvas{padding:13px 12px 9px}}
+@media(max-width:560px){.oc-stage-screen{height:310px}.oc-stage-top-right{display:none}.oc-stage-toolbar{height:40px}.oc-stage-app-label{font-size:9px}.oc-stage-rail{width:25px;flex-basis:25px;font-size:13px}.oc-stage-canvas{padding:10px 9px 8px}.oc-stage-heading{margin:14px 0 11px}.oc-stage-heading strong{font-size:17px}.oc-stage-heading>span{display:none}.oc-stage-controls{flex-wrap:wrap}.oc-stage-steps{width:100%;flex-basis:100%}.oc-stage-step{font-size:9px;min-height:45px;padding:7px 5px}.oc-stage-toggle{min-height:35px}.oc-stage-description{grid-template-columns:1fr}.oc-stage-clinical{grid-template-columns:32% 1fr}.oc-stage-chart-symbol{min-height:155px}.oc-stage-note{padding:8px 5px}.oc-stage-note-check{width:20px;height:20px}.oc-stage-note b{font-size:9px}.oc-stage-billing{grid-template-columns:1fr 1fr}.oc-stage-handoff-status{display:none}.oc-stage-order-flow span{font-size:8px;padding:7px 4px}.oc-stage-glasses{height:75px}}
+@media(prefers-reduced-motion:reduce){.oc-stage-window:before,.oc-stage-handoff-track i,.oc-stage-chart i{animation:none!important}.oc-stage-scene,.oc-stage-step{transition:none!important}}
+</style>
