@@ -96,7 +96,7 @@ const previewComponent=read('src/components/ProductPreview.astro')
 const pagePhoto=read('src/components/PagePhoto.astro')
 const featuresPage=read('src/pages/features/index.astro')
 const previewSurfaces=[home,pricing,featuresPage,previewComponent]
-check(previewSurfaces.every(source=>!/ILLUSTRATIVE PRODUCT PREVIEW|SAMPLE INTERFACE|illustrative sample information|Illustrative Oculivo interface preview/i.test(source)),
+check(previewSurfaces.every(source=>!/ILLUSTRATIVE PRODUCT PREVIEW|SAMPLE INTERFACE|illustrative sample information|Illustrative Oculivo interface preview|Visual example; not live practice data|Patient overview · Example data/i.test(source)),
   'Marketing pages and preview widgets no longer display illustrative/sample-interface labels')
 check(pagePhoto.includes('{eyebrow && <figcaption')&&
   featuresPage.includes('eyebrow=""')&&pricing.includes('eyebrow=""'),
@@ -104,3 +104,8 @@ check(pagePhoto.includes('{eyebrow && <figcaption')&&
 check(home.includes('<ProductPreview variant="dashboard"/>')&&
   !home.includes('class="oc-product-label"'),
   'Homepage preserves the CRM preview image without its unnecessary illustrative disclaimer')
+
+const websiteWorkflow=read('.github/workflows/website-build-gate.yml')
+const seoWorkflow=read('.github/workflows/seo-commercial-intent.yml')
+check([websiteWorkflow,seoWorkflow].every(yml=>yml.includes('workflow_dispatch:')&&!/\n  (?:push|pull_request):/.test(yml)),
+  'GitHub Actions remain manual-only; website publishing belongs to Cloudflare native Git integration')
