@@ -25,6 +25,7 @@ const plans=[
 <main class="oc-home">
   <section class="oc-hero2 oc-stage-hero" aria-labelledby="oc-headline">
     <div class="wrap oc-hero2-intro">
+      <div class="oc-hero-workflow-visual oc-hero-enter-visual"><PracticeFlowStage/></div>
       <div class="oc-hero2-copy oc-hero-enter-copy">
         <p class="oc-hero2-overline"><span aria-hidden="true" class="oc-hero2-pulse"></span> ONE CONNECTED PLATFORM FOR EYE CARE</p>
         <h1 id="oc-headline">Your entire eye-care practice. <em>One connected view.</em></h1>
@@ -33,7 +34,6 @@ const plans=[
         <div class="oc-hero2-actions"><a href="/demo/" class="oc-hero2-primary">Book your private demo <span aria-hidden="true">↗</span></a><a href="/pricing/" class="oc-hero2-secondary">See pricing and plans <span aria-hidden="true">→</span></a></div>
         <p class="oc-hero2-rate"><strong>Plans from $399/month</strong><span>per practice location · <a href="/pricing/">Compare all three plans</a></span></p>
       </div>
-      <div class="oc-hero-workflow-visual oc-hero-enter-visual"><PracticeFlowStage/></div>
     </div>
     <div class="wrap oc-hero2-bottom"><span>BUILT SPECIFICALLY FOR EYE-CARE PRACTICES</span><span>OPTOMETRY <span aria-hidden="true">/</span> OPHTHALMOLOGY <span aria-hidden="true">/</span> OPTICAL</span></div>
   </section>
@@ -519,8 +519,8 @@ const plans=[
    Preserve the official brand, product links, and rest of the marketing site. */
 .oc-home .oc-hero2.oc-stage-hero{position:relative;color:#edf9f7;background:radial-gradient(ellipse at 71% 45%,rgba(10,101,87,.43),transparent 48%),radial-gradient(ellipse at 4% 88%,rgba(75,46,164,.26),transparent 45%),linear-gradient(115deg,#0c172b 0%,#092a35 58%,#092b2f 100%);border-bottom:1px solid rgba(129,231,205,.14)}
 .oc-stage-hero:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(145,226,214,.027) 1px,transparent 1px),linear-gradient(90deg,rgba(145,226,214,.027) 1px,transparent 1px);background-size:66px 66px;mask-image:linear-gradient(90deg,transparent,#000 40%,#000)}
-.oc-home .oc-stage-hero .oc-hero2-intro{position:relative;width:min(1430px,calc(100% - 56px));max-width:1430px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,3.8vw,62px);padding:64px 0 55px;min-height:695px;align-items:center}
-.oc-home .oc-stage-hero .oc-hero2-copy{max-width:650px}
+.oc-home .oc-stage-hero .oc-hero2-intro{position:relative;width:min(1430px,calc(100% - 56px));max-width:1430px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,3.8vw,62px);padding:64px 0 55px;min-height:695px;align-items:center}
+.oc-home .oc-stage-hero .oc-hero2-copy{max-width:650px;min-width:0}
 .oc-home .oc-stage-hero .oc-hero2-overline{color:#a0ecd2;font-size:11px}
 .oc-home .oc-stage-hero .oc-hero2-pulse{background:#76f5d5}
 .oc-home .oc-stage-hero #oc-headline{font-size:clamp(49px,4.4vw,77px);color:#f8fffd;line-height:1.06;letter-spacing:-.063em;margin:0}
