@@ -110,14 +110,39 @@ const seoWorkflow=read('.github/workflows/seo-commercial-intent.yml')
 check([websiteWorkflow,seoWorkflow].every(yml=>yml.includes('workflow_dispatch:')&&!/\n  (?:push|pull_request):/.test(yml)),
   'GitHub Actions remain manual-only; website publishing belongs to Cloudflare native Git integration')
 
+const workflowOrbit=read('src/components/WorkflowOrbit.astro')
 check(home.includes("data-oc-reveal")&&home.includes("IntersectionObserver")&&home.includes("observer.unobserve(entry.target)")&&home.includes("oc-motion-ready"),
   'Homepage animation uses intersection observation to progressively reveal offscreen sections')
 check(home.includes("window.matchMedia('(prefers-reduced-motion: reduce)')")&&home.includes("@media (prefers-reduced-motion: reduce)")&&home.includes("opacity:1!important"),
   'Motion preferences disable animation and never hide content for reduced-motion visitors')
-check(home.includes("(hover: hover) and (pointer: fine)")&&home.includes("requestAnimationFrame(update)")&&home.includes("pointerleave"),
-  'Hero photo interaction is desktop-pointer-specific and frame-throttled')
+check(!home.includes("document.querySelector<HTMLElement>('.oc-hero-photo')")&&
+  home.includes('<WorkflowOrbit/>')&&workflowOrbit.includes('oc-orbit-path-one'),
+  'Obsolete hero-photo pointer effects were replaced with the interactive practice orbit')
 check(home.includes("oc-hero-enter-copy")&&home.includes("oc-hero-enter-visual")&&home.includes("oc-aqua-beacon")&&home.includes("oc-hero2-primary:hover"),
   'Homepage animates the hero, subtle brand indicator and demo CTA without altering copy or routes')
 check(home.includes("window.addEventListener('pagehide', () => observer.disconnect()")&&
   !home.includes("setInterval("),
   'Motion listeners clean up and avoid persistent timers')
+
+
+check(home.includes("import WorkflowOrbit from '../components/WorkflowOrbit.astro'")&&
+  home.includes('<WorkflowOrbit/>')&&home.includes('oc-orbit-hero')&&
+  !home.includes('<div class="oc-hero-photo oc-hero-enter-visual">'),
+  'Homepage replaces the static hero photo with the new connected practice workflow visualization')
+check(workflowOrbit.includes("id:'appointments'")&&workflowOrbit.includes("id:'patients'")&&
+  workflowOrbit.includes("id:'clinical'")&&workflowOrbit.includes("id:'optical'")&&
+  workflowOrbit.includes("id:'billing'")&&workflowOrbit.includes("id:'team'"),
+  'Connected practice diagram covers all six relevant eye-care CRM workflows')
+check(workflowOrbit.includes("data-workflow-step")&&workflowOrbit.includes("aria-pressed")&&
+  workflowOrbit.includes("data-workflow-description")&&workflowOrbit.includes("aria-live="),
+  'Diagram interactions have accessible selected states and live workflow descriptions')
+check(workflowOrbit.includes("data-workflow-motion")&&workflowOrbit.includes("Pause motion")&&
+  workflowOrbit.includes("Resume motion")&&workflowOrbit.includes("prefers-reduced-motion: reduce"),
+  'Workflow animation has user pause control and respects system reduced-motion setting')
+check(workflowOrbit.includes("window.clearInterval(timer)")&&
+  workflowOrbit.includes("pagehide")&&workflowOrbit.includes("document.hidden"),
+  'Orbit timer is controlled, cleaned up and pauses updates in background tabs')
+check(home.includes('href="/demo/" class="oc-hero2-primary"')&&
+  home.includes('href="/pricing/" class="oc-hero2-secondary"')&&
+  home.includes("Oculivo eye care software for appointments, patient records"),
+  'Distinctive new hero preserves working demo/pricing CTAs and SEO description')
