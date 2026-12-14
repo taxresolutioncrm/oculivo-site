@@ -109,3 +109,15 @@ const websiteWorkflow=read('.github/workflows/website-build-gate.yml')
 const seoWorkflow=read('.github/workflows/seo-commercial-intent.yml')
 check([websiteWorkflow,seoWorkflow].every(yml=>yml.includes('workflow_dispatch:')&&!/\n  (?:push|pull_request):/.test(yml)),
   'GitHub Actions remain manual-only; website publishing belongs to Cloudflare native Git integration')
+
+check(home.includes("data-oc-reveal")&&home.includes("IntersectionObserver")&&home.includes("observer.unobserve(entry.target)")&&home.includes("oc-motion-ready"),
+  'Homepage animation uses intersection observation to progressively reveal offscreen sections')
+check(home.includes("window.matchMedia('(prefers-reduced-motion: reduce)')")&&home.includes("@media (prefers-reduced-motion: reduce)")&&home.includes("opacity:1!important"),
+  'Motion preferences disable animation and never hide content for reduced-motion visitors')
+check(home.includes("(hover: hover) and (pointer: fine)")&&home.includes("requestAnimationFrame(update)")&&home.includes("pointerleave"),
+  'Hero photo interaction is desktop-pointer-specific and frame-throttled')
+check(home.includes("oc-hero-enter-copy")&&home.includes("oc-hero-enter-visual")&&home.includes("oc-aqua-beacon")&&home.includes("oc-hero2-primary:hover"),
+  'Homepage animates the hero, subtle brand indicator and demo CTA without altering copy or routes')
+check(home.includes("window.addEventListener('pagehide', () => observer.disconnect()")&&
+  !home.includes("setInterval("),
+  'Motion listeners clean up and avoid persistent timers')
