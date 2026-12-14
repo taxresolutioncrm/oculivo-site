@@ -121,3 +121,26 @@ check(home.includes("oc-hero-enter-copy")&&home.includes("oc-hero-enter-visual")
 check(home.includes("window.addEventListener('pagehide', () => observer.disconnect()")&&
   !home.includes("setInterval("),
   'Motion listeners clean up and avoid persistent timers')
+
+const workflowOrbit=read('src/components/WorkflowOrbit.astro')
+check(home.includes("import WorkflowOrbit from '../components/WorkflowOrbit.astro'")&&
+  home.includes('<WorkflowOrbit/>')&&home.includes('oc-orbit-hero')&&
+  !home.includes('<div class="oc-hero-photo oc-hero-enter-visual">'),
+  'Homepage replaces the static hero photo with the new connected practice workflow visualization')
+check(workflowOrbit.includes("id:'appointments'")&&workflowOrbit.includes("id:'patients'")&&
+  workflowOrbit.includes("id:'clinical'")&&workflowOrbit.includes("id:'optical'")&&
+  workflowOrbit.includes("id:'billing'")&&workflowOrbit.includes("id:'team'"),
+  'Connected practice diagram covers all six relevant eye-care CRM workflows')
+check(workflowOrbit.includes("data-workflow-step")&&workflowOrbit.includes("aria-pressed")&&
+  workflowOrbit.includes("data-workflow-description")&&workflowOrbit.includes("aria-live="),
+  'Diagram interactions have accessible selected states and live workflow descriptions')
+check(workflowOrbit.includes("data-workflow-motion")&&workflowOrbit.includes("Pause motion")&&
+  workflowOrbit.includes("Resume motion")&&workflowOrbit.includes("prefers-reduced-motion: reduce"),
+  'Workflow animation has user pause control and respects system reduced-motion setting')
+check(workflowOrbit.includes("window.clearInterval(timer)")&&
+  workflowOrbit.includes("pagehide")&&workflowOrbit.includes("document.hidden"),
+  'Orbit timer is controlled, cleaned up and pauses updates in background tabs')
+check(home.includes('href="/demo/" class="oc-hero2-primary"')&&
+  home.includes('href="/pricing/" class="oc-hero2-secondary"')&&
+  home.includes("Oculivo eye care software for appointments, patient records"),
+  'Distinctive new hero preserves working demo/pricing CTAs and SEO description')
