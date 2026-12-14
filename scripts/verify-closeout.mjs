@@ -90,3 +90,22 @@ const robots=read('src/pages/robots.txt.ts')
 check(robots.includes('User-agent: *')&&robots.includes('Allow: /')&&robots.includes('https://oculivo.com/sitemap.xml'),'robots.txt explicitly permits public crawlers and links sitemap')
 check(sitemap.includes('locations/')&&sitemap.includes('resources/'),'Sitemap includes geographic and educational landing pages')
 
+
+
+const previewComponent=read('src/components/ProductPreview.astro')
+const pagePhoto=read('src/components/PagePhoto.astro')
+const featuresPage=read('src/pages/features/index.astro')
+const previewSurfaces=[home,pricing,featuresPage,previewComponent]
+check(previewSurfaces.every(source=>!/ILLUSTRATIVE PRODUCT PREVIEW|SAMPLE INTERFACE|illustrative sample information|Illustrative Oculivo interface preview|Visual example; not live practice data|Patient overview · Example data/i.test(source)),
+  'Marketing pages and preview widgets no longer display illustrative/sample-interface labels')
+check(pagePhoto.includes('{eyebrow && <figcaption')&&
+  featuresPage.includes('eyebrow=""')&&pricing.includes('eyebrow=""'),
+  'Dashboard and billing preview image overlays can be removed without hiding preview images')
+check(home.includes('<ProductPreview variant="dashboard"/>')&&
+  !home.includes('class="oc-product-label"'),
+  'Homepage preserves the CRM preview image without its unnecessary illustrative disclaimer')
+
+const websiteWorkflow=read('.github/workflows/website-build-gate.yml')
+const seoWorkflow=read('.github/workflows/seo-commercial-intent.yml')
+check([websiteWorkflow,seoWorkflow].every(yml=>yml.includes('workflow_dispatch:')&&!/\n  (?:push|pull_request):/.test(yml)),
+  'GitHub Actions remain manual-only; website publishing belongs to Cloudflare native Git integration')

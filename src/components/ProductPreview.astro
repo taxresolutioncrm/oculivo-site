@@ -6,7 +6,7 @@ const active=variant==='schedule'?'Schedule':variant==='patients'?'Patients':var
 const sampleNames=['Sample Patient A','Sample Patient B','Sample Patient C']
 ---
 <div class="oc-preview" role="img" aria-label={variant==='dashboard'?'Oculivo CRM dashboard interface illustration':variant==='schedule'?'Oculivo appointment scheduling interface illustration':variant==='patients'?'Oculivo patient profile interface illustration':'Oculivo reporting interface illustration'}>
-  <div class="oc-preview-browser"><div class="oc-preview-dots"><i></i><i></i><i></i></div><span>OCULIVO / PRACTICE WORKSPACE</span><span class="oc-preview-demo">SAMPLE INTERFACE</span></div>
+  <div class="oc-preview-browser"><div class="oc-preview-dots"><i></i><i></i><i></i></div><span>OCULIVO / PRACTICE WORKSPACE</span></div>
   <div class="oc-preview-app">
     <aside class="oc-preview-sidebar"><div class="oc-preview-logo"><span>◉</span> OCULIVO</div><div class="oc-preview-practice">Eye-care practice</div><div class="oc-preview-nav">{nav.map(([icon,name])=><div class:list={['oc-preview-navitem',{'selected':active===name}]}><span>{icon}</span><span>{name}</span></div>)}</div></aside>
     <div class="oc-preview-content">
@@ -19,11 +19,11 @@ const sampleNames=['Sample Patient A','Sample Patient B','Sample Patient C']
         <div class="oc-preview-subhead"><strong>Weekly calendar</strong><span>Today · Week view</span></div><div class="oc-preview-week">{['MON','TUE','WED','THU','FRI'].map((day,i)=><div class="oc-preview-day"><b>{day}</b><small>{i+10}</small>{[0,1,2].slice(0,i%2===0?2:3).map((k)=><div class:list={['oc-preview-event',{'aqua':k===1}]}><strong>{['9:00','11:30','2:15'][k]}</strong><span>{sampleNames[(i+k)%3]}</span></div>)}</div>)}</div>
       </>}
       {variant==='patients'&&<>
-        <div class="oc-preview-profile"><div class="oc-preview-avatar">SP</div><div><strong>Sample Patient</strong><small>Patient overview · Example data</small></div><span class="oc-preview-tag">Active</span></div>
+        <div class="oc-preview-profile"><div class="oc-preview-avatar">SP</div><div><strong>Sample Patient</strong><small>Patient overview</small></div><span class="oc-preview-tag">Active</span></div>
         <div class="oc-preview-metrics"><div><small>Appointments</small><strong>History</strong><span>Visit details</span></div><div><small>Clinical</small><strong>Records</strong><span>Exam notes</span></div><div><small>Documents</small><strong>Files</strong><span>Secure records</span></div></div><div class="oc-preview-grid"><div class="oc-preview-panel"><h3>Appointment history</h3><div class="oc-preview-line"><b>Annual eye exam</b><em>Completed</em></div><div class="oc-preview-line"><b>Follow-up visit</b><em>Scheduled</em></div></div><div class="oc-preview-panel"><h3>Related workflows</h3><div class="oc-preview-line"><b>Optical orders</b><em>View</em></div><div class="oc-preview-line"><b>Billing & documents</b><em>View</em></div></div></div>
       </>}
       {variant==='reports'&&<>
-        <div class="oc-preview-metrics"><div><small>Practice</small><strong>Patients</strong><span>Records</span></div><div><small>Operations</small><strong>Visits</strong><span>Appointments</span></div><div><small>Financial</small><strong>Invoices</strong><span>Billing records</span></div></div><div class="oc-preview-panel oc-preview-report"><h3>Records by workflow</h3>{['Patients','Appointments','Optical orders','Invoices'].map((x,i)=><div class="oc-preview-reportline"><strong>{x}</strong><span><i style={'width:'+([88,71,52,63][i])+'%'}></i></span></div>)}<small>Visual example; not live practice data</small></div>
+        <div class="oc-preview-metrics"><div><small>Practice</small><strong>Patients</strong><span>Records</span></div><div><small>Operations</small><strong>Visits</strong><span>Appointments</span></div><div><small>Financial</small><strong>Invoices</strong><span>Billing records</span></div></div><div class="oc-preview-panel oc-preview-report"><h3>Records by workflow</h3>{['Patients','Appointments','Optical orders','Invoices'].map((x,i)=><div class="oc-preview-reportline"><strong>{x}</strong><span><i style={'width:'+([88,71,52,63][i])+'%'}></i></span></div>)}</div>
       </>}
     </div>
   </div>

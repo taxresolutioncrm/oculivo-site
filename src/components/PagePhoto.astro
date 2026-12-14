@@ -5,7 +5,7 @@ const {src,alt,eyebrow='INSIDE A MODERN EYE-CARE PRACTICE',position='center',fit
   <div class="wrap oc-page-photo-wrap">
     <figure class:list={["oc-page-photo-frame",{"is-preview":fit==="contain"}]}>
       <img src={src} alt={alt} width="1400" height="788" loading="lazy" decoding="async" style={`object-position:${position};object-fit:${fit}`} />
-      <figcaption class="oc-page-photo-label"><span class="oc-photo-point"></span>{eyebrow}</figcaption>
+      {eyebrow && <figcaption class="oc-page-photo-label"><span class="oc-photo-point"></span>{eyebrow}</figcaption>}
     </figure>
   </div>
 </section>
